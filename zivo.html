@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Paušek Dental — „Živo" (dizajn 6)</title>
+<meta name="description" content="Ordinacija dentalne medicine dr. Đurđica Paušek — Zagreb, Božidarevićeva 7, od 1994. Ugovorna ordinacija HZZO-a." />
+<meta name="theme-color" content="#2347B0" />
+<style>
+  @font-face{font-family:Playfair;font-weight:700;font-display:swap;src:url('public/fonts/playfair-latin-700.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2074,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+  @font-face{font-family:Playfair;font-weight:700;font-display:swap;src:url('public/fonts/playfair-latin-ext-700.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:Schibsted;font-weight:400;font-display:swap;src:url('public/fonts/schibsted-latin-400.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2074,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+  @font-face{font-family:Schibsted;font-weight:400;font-display:swap;src:url('public/fonts/schibsted-latin-ext-400.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:Schibsted;font-weight:600;font-display:swap;src:url('public/fonts/schibsted-latin-600.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2074,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+  @font-face{font-family:Schibsted;font-weight:600;font-display:swap;src:url('public/fonts/schibsted-latin-ext-600.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:Schibsted;font-weight:800;font-display:swap;src:url('public/fonts/schibsted-latin-800.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2074,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+  @font-face{font-family:Schibsted;font-weight:800;font-display:swap;src:url('public/fonts/schibsted-latin-ext-800.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+2C60-2C7F,U+A720-A7FF}
+
+  /* ===== „Živo" — motiv zubnog luka, žive boje ===== */
+  :root{
+    --cream:#F4EFE4; --cream-2:#EAE3D3; --paper:#FFFDF8;
+    --cobalt:#2347B0; --cobalt-deep:#18337F;
+    --coral:#EE7A58; --butter:#F4CD4C; --mint:#92D2B5; --blush:#F2B8A6;
+    --ink:#161D33; --ink-2:#454B5E; --muted:#787C88; --line:#D9D1BF;
+    --serif:Playfair,Georgia,serif; --sans:Schibsted,system-ui,sans-serif;
+    --pad:clamp(20px,4.5vw,64px); --ease:cubic-bezier(.2,.75,.15,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:clip}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,p,ul{margin:0}
+  ul{padding:0;list-style:none}
+  :focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+  .caps{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+  .serif{font-family:var(--serif);font-weight:700;letter-spacing:-.025em;line-height:.98}
+
+  /* ---------- oblici (motiv) ---------- */
+  .sh{position:absolute;inset:0;transition:transform .9s var(--ease)}
+  .arch{border-radius:999px 999px 0 0}
+  .arch-d{border-radius:0 0 999px 999px}
+  .qtr{border-radius:100% 0 0 0}
+  .dot{border-radius:50%;inset:18%}
+  .pill{border-radius:999px;inset:28% 6%}
+  .c-cobalt{background:var(--cobalt)} .c-coral{background:var(--coral)} .c-butter{background:var(--butter)}
+  .c-mint{background:var(--mint)} .c-blush{background:var(--blush)} .c-ink{background:var(--ink)} .c-paper{background:var(--paper)}
+
+  /* ---------- header ---------- */
+  .hdr{position:sticky;top:0;z-index:50;background:rgba(244,239,228,.88);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+  .hdr.scrolled{border-color:var(--line)}
+  .hdr .wrap{display:flex;align-items:center;gap:32px;height:78px}
+  .mark{display:flex;align-items:center;gap:12px;line-height:1}
+  .mark-ico{position:relative;width:34px;height:34px;flex:0 0 auto}
+  .mark-ico i{position:absolute;bottom:0;width:15px;height:26px;border-radius:999px 999px 0 0}
+  .mark-ico i:first-child{left:0;background:var(--cobalt)}
+  .mark-ico i:last-child{right:0;height:34px;background:var(--coral)}
+  .mark b{display:block;font-weight:800;font-size:19px;letter-spacing:-.01em}
+  .mark small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);margin-top:3px}
+  .nav{margin-left:auto;display:flex;gap:30px;font-size:14.5px;font-weight:600}
+  .nav a{position:relative;padding:6px 0}
+  .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+  .nav a:hover::after{transform:scaleX(1)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--cobalt);color:#fff;font-weight:600;font-size:15px;padding:14px 24px;border-radius:4px;transition:background .2s,transform .25s var(--ease)}
+  .btn:hover{background:var(--cobalt-deep);transform:translateY(-2px)}
+  .btn .ar{transition:transform .25s var(--ease)} .btn:hover .ar{transform:translateX(4px)}
+  .btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .btn-line:hover{background:var(--ink);color:var(--cream)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(36px,6vw,80px) 0 clamp(48px,7vw,96px)}
+  .hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+  .status{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 12px;font-size:14px;font-weight:600}
+  .status i{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:0 0 auto}
+  .status.open i{background:#2FA36B;box-shadow:0 0 0 0 rgba(47,163,107,.5);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
+  .hero h1{font-size:clamp(50px,7.4vw,112px);margin:26px 0 26px}
+  .hero .lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);max-width:31em}
+  .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:0;aspect-ratio:4/3.6}
+  .mosaic .t{position:relative;overflow:hidden;cursor:pointer;opacity:0;transform:scale(.6);animation:pop .7s var(--ease) forwards}
+  @keyframes pop{to{opacity:1;transform:none}}
+  .mosaic .t.word{display:flex;align-items:flex-end;padding:14px;cursor:default}
+  .mosaic .t.word span{position:relative;font-family:var(--serif);font-weight:700;font-size:clamp(26px,3vw,46px);line-height:.9;letter-spacing:-.03em;color:var(--cream)}
+
+  /* ---------- traka ---------- */
+  .ticker{background:var(--cobalt);color:#fff;overflow:hidden;white-space:nowrap;padding:17px 0;font-weight:600;font-size:15px;letter-spacing:.02em}
+  .ticker-in{display:inline-flex;animation:tick 38s linear infinite}
+  .ticker span{padding:0 26px;display:inline-flex;align-items:center;gap:26px}
+  .ticker span::after{content:"";width:13px;height:16px;background:var(--butter);border-radius:999px 999px 0 0}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* ---------- sekcije ---------- */
+  section{scroll-margin-top:80px}
+  .sec{padding:clamp(72px,10vw,140px) 0}
+  .sec-h{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+  .sec-h h2{font-size:clamp(40px,5.4vw,78px)}
+  .sec-h p{color:var(--ink-2);max-width:30em;justify-self:end}
+
+  /* usluge — obojeni blokovi */
+  .svc{display:grid;grid-template-columns:repeat(2,1fr)}
+  .s{position:relative;overflow:hidden;padding:clamp(28px,3.6vw,52px);min-height:420px;display:flex;flex-direction:column;color:var(--ink)}
+  .s:nth-child(1){background:var(--mint)} .s:nth-child(2){background:var(--butter)}
+  .s:nth-child(3){background:var(--blush)} .s:nth-child(4){background:var(--cobalt);color:#fff}
+  .s .n{font-weight:600;font-size:14px;letter-spacing:.1em}
+  .s h3{font-family:var(--serif);font-weight:700;font-size:clamp(32px,3.4vw,50px);letter-spacing:-.025em;line-height:1;margin:18px 0 22px;max-width:9em;position:relative;z-index:1}
+  .s ul{position:relative;z-index:1;max-width:25em;margin-top:auto}
+  .s li{padding:11px 0;border-top:1px solid rgba(22,29,51,.18);font-size:16px}
+  .s:nth-child(4) li{border-color:rgba(255,255,255,.25)}
+  .s li b{font-weight:600}
+  .s .tag{display:inline-block;margin-left:8px;background:var(--ink);color:var(--butter);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:3px;vertical-align:2px}
+  .s .deco{position:absolute;right:-30px;top:-30px;width:210px;height:210px;transition:transform 1.2s var(--ease)}
+  .s:hover .deco{transform:rotate(90deg)}
+  .s .deco .sh{opacity:.9}
+
+  /* novost */
+  .news{background:var(--ink);color:var(--cream)}
+  .news .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+  .news .badge{position:relative;width:clamp(120px,13vw,180px);aspect-ratio:1}
+  .news .badge .sh{animation:spin 18s linear infinite}
+  .news .badge b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:clamp(26px,2.6vw,36px);color:var(--ink)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .news h2{font-size:clamp(34px,4.2vw,60px)}
+  .news p{color:#C9C6BC;margin-top:16px;max-width:36em}
+  .news .caps{color:var(--butter)}
+
+  /* tim */
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+  .p .ph{position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;display:grid;place-items:end center;padding-bottom:22px;transition:border-radius .6s var(--ease)}
+  .p:hover .ph{border-radius:999px 999px 999px 0}
+  .p .ph span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:rgba(22,29,51,.55)}
+  .p:nth-child(1) .ph{background:var(--coral)} .p:nth-child(2) .ph{background:var(--mint)} .p:nth-child(3) .ph{background:var(--butter)}
+  .p h3{font-family:var(--serif);font-weight:700;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.02em;margin-top:22px;line-height:1.1}
+  .p p{color:var(--muted);font-size:15px;margin-top:6px}
+
+  /* o nama */
+  .about{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(36px,6vw,96px);align-items:start}
+  .year{font-family:var(--serif);font-weight:700;font-size:clamp(110px,17vw,250px);line-height:.8;letter-spacing:-.05em;color:var(--cobalt)}
+  .year-cap{margin-top:22px;color:var(--ink-2);max-width:20em}
+  .about h2{font-size:clamp(36px,4.2vw,58px);margin-bottom:26px}
+  .about .txt p{color:var(--ink-2);margin-bottom:16px;max-width:36em}
+  .hzzo{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;border-top:2px solid var(--ink)}
+  .hzzo div{padding:20px 22px 4px 0}
+  .hzzo div+div{padding-left:22px;border-left:1px solid var(--line)}
+  .hzzo h3{font-size:15px;font-weight:600;margin-bottom:8px}
+  .hzzo p{font-size:15px!important;margin:0!important}
+
+  /* kontakt */
+  .contact{background:var(--coral);color:var(--ink)}
+  .contact .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(36px,6vw,96px);padding-top:clamp(72px,10vw,130px);padding-bottom:clamp(72px,10vw,130px)}
+  .contact h2{font-size:clamp(48px,7vw,104px)}
+  .contact .big{display:inline-block;font-family:var(--serif);font-weight:700;font-size:clamp(34px,4vw,56px);letter-spacing:-.02em;margin-top:30px;border-bottom:3px solid var(--ink);line-height:1.1}
+  .contact .big:hover{color:var(--paper);border-color:var(--paper)}
+  .info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:14px 28px;font-size:17px}
+  .info dt{font-weight:600}
+  .info dd{margin:0}
+  .hours{margin-top:30px;border-top:2px solid var(--ink)}
+  .hours div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(22,29,51,.22)}
+  .hours div.today{font-weight:600}
+  .hours div.today span:first-child::after{content:" · danas";font-weight:400}
+  footer{background:var(--ink);color:#A9A9B2;font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:26px;padding-bottom:26px}
+
+  /* otkrivanje pri scrollu */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+
+  /* mobilna traka za naručivanje */
+  .mbar{display:none}
+
+  @media (max-width:960px){
+    .nav{display:none}
+    .hdr .btn{display:none}
+    .hero .wrap{grid-template-columns:1fr}
+    .mosaic{order:-1;aspect-ratio:4/2;grid-template-rows:repeat(2,1fr)}
+    .mosaic .t:nth-child(n+9){display:none}
+    .sec-h{grid-template-columns:1fr}
+    .sec-h p{justify-self:start}
+    .svc{grid-template-columns:1fr}
+    .s{min-height:0}
+    .news .wrap{grid-template-columns:1fr}
+    .team{grid-template-columns:1fr 1fr}
+    .about .wrap,.contact .wrap{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    .hdr .wrap{height:64px}
+    .hero{padding-top:20px}
+    .hero h1{font-size:clamp(46px,13.5vw,64px);margin:20px 0}
+    .hero .acts .btn{flex:1;justify-content:center}
+    .team{grid-template-columns:1fr}
+    .p .ph{aspect-ratio:1/1}
+    .hzzo{grid-template-columns:1fr}
+    .hzzo div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+    .mbar{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(244,239,228,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+    .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:4px;font-weight:600;font-size:16px}
+    .mbar .call{box-shadow:inset 0 0 0 1.5px var(--ink)}
+    .mbar .book{background:var(--cobalt);color:#fff}
+    footer{padding-bottom:80px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .mosaic .t{opacity:1;transform:none}
+      .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="mark" href="#" aria-label="Paušek Dental — naslovna">
+      <span class="mark-ico" aria-hidden="true"><i></i><i></i></span>
+      <span><b>Paušek Dental</b><small>Dentalna medicina · od 1994.</small></span>
+    </a>
+    <nav class="nav" aria-label="Glavna navigacija">
+      <a href="#usluge">Usluge</a>
+      <a href="#tim">Naš tim</a>
+      <a href="#o-nama">O nama</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn" href="tel:+38512332377">01/2332-377</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="status" id="status"><i></i><span id="status-txt">Radno vrijeme</span></span>
+      <h1 class="serif">Đurđica Paušek<br>dr. med. dent.</h1>
+      <p class="lead">Ordinacija dentalne medicine. Božidarevićeva ul. 7, Zagreb. Ugovorna ordinacija HZZO-a, od 1994.</p>
+      <div class="acts">
+        <a class="btn" href="tel:+38512332377">01/2332-377</a>
+        <a class="btn btn-line" href="#usluge">Usluge</a>
+      </div>
+    </div>
+    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="Novosti">
+  <div class="ticker-in">
+    <span>Novo u ordinaciji: strojna endodoncija</span><span>Ugovorna ordinacija HZZO-a</span><span>Od 1994. u Božidarevićevoj 7</span><span>Estetski ispuni vrhunskim materijalima</span><span>Cirkon-keramičke krunice</span>
+    <span aria-hidden="true">Novo u ordinaciji: strojna endodoncija</span><span aria-hidden="true">Ugovorna ordinacija HZZO-a</span><span aria-hidden="true">Od 1994. u Božidarevićevoj 7</span><span aria-hidden="true">Estetski ispuni vrhunskim materijalima</span><span aria-hidden="true">Cirkon-keramičke krunice</span>
+  </div>
+</div>
+
+<section class="sec" id="usluge">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <h2 class="serif">Usluge</h2>
+      <p>Dio usluga pokriva HZZO. Vanstandardne usluge naplaćuju se po posebnom cjeniku i dostupne su svim pacijentima.</p>
+    </div>
+  </div>
+  <div class="svc">
+    <article class="s rv">
+      <div class="deco" aria-hidden="true"><div class="sh arch c-paper"></div></div>
+      <span class="n">01</span>
+      <h3>Restaurativna stomatologija i endodoncija</h3>
+      <ul>
+        <li><b>Estetski ispuni</b> vrhunskim materijalima</li>
+        <li>Ispuni u sklopu HZZO-a</li>
+        <li>Ručna i <b>strojna endodoncija</b><span class="tag">Novo</span></li>
+      </ul>
+    </article>
+    <article class="s rv">
+      <div class="deco" aria-hidden="true"><div class="sh qtr c-paper"></div></div>
+      <span class="n">02</span>
+      <h3>Parodontologija</h3>
+      <ul>
+        <li>Skidanje mekih i tvrdih naslaga</li>
+        <li>Poliranje zuba</li>
+        <li>Pjeskarenje</li>
+      </ul>
+    </article>
+    <article class="s rv">
+      <div class="deco" aria-hidden="true"><div class="sh arch-d c-paper"></div></div>
+      <span class="n">03</span>
+      <h3>Protetika</h3>
+      <ul>
+        <li>Krunice i mostovi: metal-keramika, puna keramika, cirkon-keramika</li>
+        <li>Djelomične i totalne proteze</li>
+        <li>Akrilat, wironit, bezmetalna thermopress</li>
+      </ul>
+    </article>
+    <article class="s rv">
+      <div class="deco" aria-hidden="true"><div class="sh dot c-coral"></div></div>
+      <span class="n">04</span>
+      <h3>Oralna kirurgija</h3>
+      <ul>
+        <li>Ekstrakcije i vađenje zaostalih korijenova</li>
+        <li>Šivanje rana i manji kirurški zahvati</li>
+        <li>Konzultacije za implantate i implanto-protetika</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="news">
+  <div class="wrap rv">
+    <div class="badge" aria-hidden="true"><div class="sh arch c-butter"></div><b>Novo</b></div>
+    <div>
+      <p class="caps">Novost u ordinaciji</p>
+      <h2 class="serif">Strojna endodoncija.</h2>
+      <p>Uz ručnu, u ordinaciji je sada dostupna i strojna endodoncija (liječenje korijenskih kanala).</p>
+    </div>
+    <a class="btn" href="tel:+38512332377">01/2332-377</a>
+  </div>
+</section>
+
+<section class="sec" id="tim">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <h2 class="serif">Tim</h2>
+      <p>Dentalni tim kontinuirano se usavršava i prati nove trendove, materijale i tehnologiju.</p>
+    </div>
+    <div class="team">
+      <article class="p rv"><div class="ph"><span>Fotografija</span></div><h3>dr. med. dent. Đurđica Paušek</h3><p>Doktorica dentalne medicine, osnivačica ordinacije</p></article>
+      <article class="p rv"><div class="ph"><span>Fotografija</span></div><h3>dr. med. dent. Marija Topić</h3><p>Doktorica dentalne medicine</p></article>
+      <article class="p rv"><div class="ph"><span>Fotografija</span></div><h3>Daria Havoić Korpar</h3><p>Medicinska sestra</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="o-nama">
+  <div class="wrap">
+    <div class="rv">
+      <div class="year">1994</div>
+      <p class="year-cap">Godina otvaranja ordinacije.</p>
+    </div>
+    <div class="txt rv">
+      <h2 class="serif">O ordinaciji</h2>
+      <p>Ordinacija dentalne medicine Đurđica Paušek dr. med. dent. uspješno posluje od 1994. godine. Naš dentalni tim kontinuirano se usavršava i prati nove trendove, materijale i tehnologiju.</p>
+      <p>Zahvaljujemo vam na dugogodišnjem povjerenju.</p>
+      <div class="hzzo">
+        <div><h3>Pokriva HZZO</h3><p>Liječenje zubi i korijenskih kanala, ekstrakcije, liječenje karijesa, skidanje kamenca i određene protetske usluge.</p></div>
+        <div><h3>Vanstandardne usluge</h3><p>Naplaćuju se po posebnom cjeniku i dostupne su svim našim pacijentima.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="serif">Kontakt</h2>
+      <a class="big" href="tel:+38512332377">01/2332-377</a>
+    </div>
+    <div class="info rv">
+      <dl>
+        <dt>Adresa</dt><dd><a href="https://maps.google.com/?q=Bo%C5%BEidarevi%C4%87eva+7,+Zagreb" target="_blank" rel="noopener">Božidarevićeva ul. 7, Zagreb ↗</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:info@pausekdental.hr">info@pausekdental.hr</a></dd>
+      </dl>
+      <div class="hours" id="hours">
+        <div data-d="1"><span>Ponedjeljak</span><span>13:00 – 20:30</span></div>
+        <div data-d="2"><span>Utorak</span><span>13:00 – 20:30</span></div>
+        <div data-d="3"><span>Srijeda</span><span>07:00 – 14:30</span></div>
+        <div data-d="4"><span>Četvrtak</span><span>13:00 – 20:30</span></div>
+        <div data-d="5"><span>Petak</span><span>07:00 – 14:30</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="god">2026</span> Ordinacija dentalne medicine dr. med. dent. Đurđica Paušek</span>
+    <span>Božidarevićeva ul. 7, Zagreb</span>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Brzi kontakt">
+  <a class="call" href="tel:+38512332377">Nazovite</a>
+  <a class="book" href="mailto:info@pausekdental.hr?subject=Naru%C4%8Divanje">Naruči e-mailom</a>
+</nav>
+
+<div class="dswitch" aria-label="Prebaci dizajn">
+  <span class="dswitch-lbl">Dizajn:</span>
+  <a href="topla.html">1</a><a href="preciznost.html">2</a><a href="otvoreno.html">3</a><a href="mirno.html">4</a><a href="klasik.html">5</a><a href="zivo.html" class="active">6</a>
+  <a href="index.html" class="dswitch-all">Svi ↑</a>
+</div>
+<style>
+  .dswitch{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:3px;background:rgba(18,20,24,.92);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 7px 6px 15px;box-shadow:0 10px 34px rgba(0,0,0,.34);font-family:system-ui,-apple-system,sans-serif}
+  .dswitch-lbl{color:#8b95a1;font-size:12px;letter-spacing:.03em;margin-right:4px}
+  .dswitch a{color:#cfd6de;font-size:12.5px;font-weight:500;text-decoration:none;padding:7px 12px;border-radius:999px;transition:.15s}
+  .dswitch a:hover{color:#fff;background:rgba(255,255,255,.09)}
+  .dswitch a.active{background:#fff;color:#14171c}
+  .dswitch .dswitch-all{color:#8b95a1;font-size:12px;margin-left:4px;padding-left:11px;border-left:1px solid rgba(255,255,255,.14)}
+  .dswitch .dswitch-all:hover{color:#fff;background:transparent}
+  @media (max-width:600px){.dswitch{bottom:92px;padding:5px 5px 5px 10px}.dswitch-lbl{display:none}.dswitch a{font-size:11.5px;padding:6px 9px}}
+</style>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // --- mozaik: motiv zubnog luka ---
+  var tiles = [
+    ['arch','cobalt','cream'],['dot','butter','cobalt'],['qtr','coral','cream'],['arch-d','mint','ink'],
+    ['qtr','ink','mint'],['arch','blush','cobalt'],['word','cobalt','','Od'],['arch','butter','coral'],
+    ['arch-d','coral','butter'],['word','ink','','1994.'],['pill','mint','cream'],['arch','cobalt','blush']
+  ];
+  var m = document.getElementById('mosaic'), rots = [];
+  tiles.forEach(function(t,i){
+    var el = document.createElement('div');
+    el.className = 't' + (t[0]==='word' ? ' word' : '');
+    el.style.background = 'var(--' + (t[0]==='word' ? t[1] : t[2]) + ')';
+    el.style.animationDelay = (0.15 + i*0.06) + 's';
+    if (t[0]==='word'){ el.innerHTML = '<span>' + t[3] + '</span>'; }
+    else {
+      var s = document.createElement('div');
+      s.className = 'sh ' + t[0] + ' c-' + t[1];
+      el.appendChild(s);
+      rots[i] = 0;
+      el.addEventListener('click', function(){ rots[i] += 90; s.style.transform = 'rotate(' + rots[i] + 'deg)'; });
+      el.addEventListener('mouseenter', function(){ rots[i] += 90; s.style.transform = 'rotate(' + rots[i] + 'deg)'; });
+    }
+    m.appendChild(el);
+  });
+  if (!reduce){
+    setInterval(function(){
+      var idx = [];
+      tiles.forEach(function(t,i){ if (t[0]!=='word') idx.push(i); });
+      var i = idx[Math.floor(Math.random()*idx.length)], sh = m.children[i].firstChild;
+      rots[i] += 90; sh.style.transform = 'rotate(' + rots[i] + 'deg)';
+    }, 2200);
+  }
+
+  // --- radno vrijeme uživo (Europe/Zagreb) ---
+  var H = {1:[13*60,20*60+30],2:[13*60,20*60+30],3:[7*60,14*60+30],4:[13*60,20*60+30],5:[7*60,14*60+30]};
+  var DN = ['nedjelju','ponedjeljak','utorak','srijedu','četvrtak','petak','subotu'];
+  function fmt(min){ var h=Math.floor(min/60), m=min%60; return (h<10?'0':'')+h+':'+(m<10?'0':'')+m; }
+  function zg(){
+    var p = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zagreb',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    var o = {}; p.forEach(function(x){ o[x.type]=x.value; });
+    var d = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday];
+    return {d:d, min:(+o.hour%24)*60 + (+o.minute)};
+  }
+  function upd(){
+    var n = zg(), st = document.getElementById('status'), tx = document.getElementById('status-txt'), h = H[n.d];
+    if (h && n.min >= h[0] && n.min < h[1]){ st.classList.add('open'); tx.textContent = 'Sada otvoreno · do ' + fmt(h[1]); }
+    else {
+      st.classList.remove('open');
+      if (h && n.min < h[0]){ tx.textContent = 'Zatvoreno · otvaramo danas u ' + fmt(h[0]); }
+      else {
+        for (var k=1;k<=7;k++){ var dd=(n.d+k)%7; if (H[dd]){ tx.textContent = 'Zatvoreno · otvaramo ' + (k===1?'sutra':'u ' + DN[dd]) + ' u ' + fmt(H[dd][0]); break; } }
+      }
+    }
+    var row = document.querySelector('#hours [data-d="' + n.d + '"]');
+    document.querySelectorAll('#hours .today').forEach(function(r){ r.classList.remove('today'); });
+    if (row) row.classList.add('today');
+  }
+  upd(); setInterval(upd, 60000);
+
+  // --- header pri scrollu, otkrivanje sekcija ---
+  var hdr = document.getElementById('hdr');
+  addEventListener('scroll', function(){ hdr.classList.toggle('scrolled', scrollY > 8); }, {passive:true});
+  if ('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else { document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); }); }
+
+  document.getElementById('god').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
