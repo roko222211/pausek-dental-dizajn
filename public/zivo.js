@@ -71,7 +71,12 @@
   } else { document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); }); }
 
   var mb = document.getElementById('menu-btn'), mn = document.getElementById('mnav');
-  function setMenu(o){ hdr.classList.toggle('open', o); mb.setAttribute('aria-expanded', String(o)); }
+  function setMenu(o){
+    hdr.classList.toggle('open', o); document.body.classList.toggle('menu-open', o);
+    mb.setAttribute('aria-expanded', String(o)); mb.setAttribute('aria-label', o ? 'Zatvori izbornik' : 'Otvori izbornik');
+  }
+  addEventListener('keydown', function(e){ if (e.key === 'Escape' && hdr.classList.contains('open')){ setMenu(false); mb.focus(); } });
+  matchMedia('(min-width: 961px)').addEventListener('change', function(e){ if (e.matches) setMenu(false); });
   mb.addEventListener('click', function(){ setMenu(!hdr.classList.contains('open')); });
   mn.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
 
