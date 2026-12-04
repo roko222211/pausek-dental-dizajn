@@ -53,7 +53,6 @@
   .hero{padding:clamp(36px,6vw,80px) 0 clamp(48px,7vw,96px)}
   .hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
   .hero h1{font-size:clamp(52px,6.2vw,100px);margin:0 0 26px;max-width:9em}
-  .hero .title{color:var(--coral);margin-bottom:18px;font-size:13px}
   .hero .lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);max-width:31em}
   .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
   .mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:0;aspect-ratio:4/3.6}
@@ -194,8 +193,7 @@
     .hdr{--hh:62px}
     .mark b{font-size:17px}
     .hero{padding:0 0 8px}
-    .hero .title{margin-bottom:12px}
-    .hero .wrap{padding:0;gap:26px}
+      .hero .wrap{padding:0;gap:26px}
     .hero .wrap>div:not(.mosaic){padding:0 var(--pad)}
     .mosaic .t em{left:7px;top:5px;font-size:10px}
     .hero h1{font-size:clamp(44px,13.4vw,60px);line-height:.95;margin:0 0 18px}
