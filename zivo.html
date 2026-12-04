@@ -37,25 +37,13 @@
   .caps{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
   .serif{font-family:var(--serif);font-weight:700;letter-spacing:-.025em;line-height:.98}
 
-  /* ---------- oblici (motiv) ---------- */
-  .sh{position:absolute;inset:0;transition:transform .9s var(--ease)}
-  .arch{border-radius:999px 999px 0 0}
-  .arch-d{border-radius:0 0 999px 999px}
-  .qtr{border-radius:100% 0 0 0}
-  .dot{border-radius:50%;inset:18%}
-  .pill{border-radius:999px;inset:28% 6%}
-  .c-cobalt{background:var(--cobalt)} .c-coral{background:var(--coral)} .c-butter{background:var(--butter)}
-  .c-mint{background:var(--mint)} .c-blush{background:var(--blush)} .c-ink{background:var(--ink)} .c-paper{background:var(--paper)}
 
   /* ---------- header ---------- */
   .hdr{position:sticky;top:0;z-index:50;background:rgba(244,239,228,.88);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
   .hdr.scrolled{border-color:var(--line)}
   .hdr .wrap{display:flex;align-items:center;gap:32px;height:78px}
   .mark{display:flex;align-items:center;gap:12px;line-height:1}
-  .mark-ico{position:relative;width:34px;height:34px;flex:0 0 auto}
-  .mark-ico i{position:absolute;bottom:0;width:15px;height:26px;border-radius:999px 999px 0 0}
-  .mark-ico i:first-child{left:0;background:var(--cobalt)}
-  .mark-ico i:last-child{right:0;height:34px;background:var(--coral)}
+  .mark-ico{width:36px;height:36px;flex:0 0 auto;color:var(--cobalt)}
   .mark b{display:block;font-weight:800;font-size:19px;letter-spacing:-.01em}
   .mark small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);margin-top:3px}
   .nav{margin-left:auto;display:flex;gap:30px;font-size:14.5px;font-weight:600}
@@ -71,15 +59,16 @@
   /* ---------- hero ---------- */
   .hero{padding:clamp(36px,6vw,80px) 0 clamp(48px,7vw,96px)}
   .hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
-  .status{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 12px;font-size:14px;font-weight:600}
-  .status i{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:0 0 auto}
-  .status.open i{background:#2FA36B;box-shadow:0 0 0 0 rgba(47,163,107,.5);animation:pulse 2s infinite}
-  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
-  .hero h1{font-size:clamp(50px,7.4vw,112px);margin:26px 0 26px}
+  .hero h1{font-size:clamp(50px,7.4vw,112px);margin:0 0 26px}
   .hero .lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);max-width:31em}
   .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
   .mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:0;aspect-ratio:4/3.6}
-  .mosaic .t{position:relative;overflow:hidden;cursor:pointer;opacity:0;transform:scale(.6);animation:pop .7s var(--ease) forwards}
+  .mosaic .t{position:relative;overflow:hidden;cursor:pointer;opacity:0;transform:scale(.6);animation:pop .7s var(--ease) forwards;display:grid;place-items:center}
+  .mosaic .t svg{width:72%;height:72%;transition:transform .6s var(--ease)}
+  .mosaic .t:hover svg,.mosaic .t.bump svg{transform:translateY(-7%) rotate(-8deg)}
+  .mosaic .t.flip svg{transform:rotate(180deg)}
+  .mosaic .t.flip:hover svg,.mosaic .t.flip.bump svg{transform:translateY(7%) rotate(172deg)}
+  .mosaic .t em{position:absolute;left:10px;top:8px;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.08em;opacity:.7}
   @keyframes pop{to{opacity:1;transform:none}}
   .mosaic .t.word{display:flex;align-items:flex-end;padding:14px;cursor:default}
   .mosaic .t.word span{position:relative;font-family:var(--serif);font-weight:700;font-size:clamp(26px,3vw,46px);line-height:.9;letter-spacing:-.03em;color:var(--cream)}
@@ -88,7 +77,7 @@
   .ticker{background:var(--cobalt);color:#fff;overflow:hidden;white-space:nowrap;padding:17px 0;font-weight:600;font-size:15px;letter-spacing:.02em}
   .ticker-in{display:inline-flex;animation:tick 38s linear infinite}
   .ticker span{padding:0 26px;display:inline-flex;align-items:center;gap:26px}
-  .ticker span::after{content:"";width:13px;height:16px;background:var(--butter);border-radius:999px 999px 0 0}
+  .ticker span::after{content:"";width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23F4CD4C' d='M20 20C20 9 34 6 42 12c4 3 12 3 16 0 8-6 22-3 22 8v30c0 8-4 12-6 20l-6 22c-1 4-7 4-8 0l-6-26c-1-4-7-4-8 0l-6 26c-1 4-7 4-8 0l-6-22c-2-8-6-12-6-20Z'/%3E%3C/svg%3E") center/contain no-repeat}
   @keyframes tick{to{transform:translateX(-50%)}}
 
   /* ---------- sekcije ---------- */
@@ -110,17 +99,20 @@
   .s:nth-child(4) li{border-color:rgba(255,255,255,.25)}
   .s li b{font-weight:600}
   .s .tag{display:inline-block;margin-left:8px;background:var(--ink);color:var(--butter);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:3px;vertical-align:2px}
-  .s .deco{position:absolute;right:-30px;top:-30px;width:210px;height:210px;transition:transform 1.2s var(--ease)}
-  .s:hover .deco{transform:rotate(90deg)}
-  .s .deco .sh{opacity:.9}
+  .s .deco{position:absolute;right:-10px;top:-14px;width:230px;height:230px;transition:transform .9s var(--ease)}
+  .s .deco svg{width:100%;height:100%}
+  .s:hover .deco{transform:translateY(-10px) rotate(-6deg)}
+  .s .deco .fill{position:absolute;left:41%;top:16%;width:18%;height:14%;border-radius:50%;background:var(--cobalt)}
+  .s .deco .gum{position:absolute;left:14%;right:14%;top:50%;height:13%;border-radius:999px;background:var(--coral)}
 
   /* novost */
   .news{background:var(--ink);color:var(--cream)}
   .news .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
   .news .badge{position:relative;width:clamp(120px,13vw,180px);aspect-ratio:1}
-  .news .badge .sh{animation:spin 18s linear infinite}
-  .news .badge b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:clamp(26px,2.6vw,36px);color:var(--ink)}
-  @keyframes spin{to{transform:rotate(360deg)}}
+  .news .badge{color:var(--butter)}
+  .news .badge svg{width:100%;height:100%;animation:rock 3.4s ease-in-out infinite;transform-origin:50% 90%}
+  .news .badge b{position:absolute;inset:0 0 30% 0;display:grid;place-items:center;font-family:var(--serif);font-size:clamp(26px,2.6vw,36px);color:var(--ink)}
+  @keyframes rock{50%{transform:rotate(-7deg)}}
   .news h2{font-size:clamp(34px,4.2vw,60px)}
   .news p{color:#C9C6BC;margin-top:16px;max-width:36em}
   .news .caps{color:var(--butter)}
@@ -188,7 +180,7 @@
     body{font-size:16px}
     .hdr .wrap{height:64px}
     .hero{padding-top:20px}
-    .hero h1{font-size:clamp(46px,13.5vw,64px);margin:20px 0}
+    .hero h1{font-size:clamp(46px,13.5vw,64px);margin:0 0 20px}
     .hero .acts .btn{flex:1;justify-content:center}
     .team{grid-template-columns:1fr}
     .p .ph{aspect-ratio:1/1}
@@ -209,10 +201,17 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="t-molar" viewBox="0 0 100 100"><path d="M20 20C20 9 34 6 42 12c4 3 12 3 16 0 8-6 22-3 22 8v30c0 8-4 12-6 20l-6 22c-1 4-7 4-8 0l-6-26c-1-4-7-4-8 0l-6 26c-1 4-7 4-8 0l-6-22c-2-8-6-12-6-20Z"/></symbol>
+  <symbol id="t-incisor" viewBox="0 0 100 100"><path d="M31 10h38c4 0 6 4 5 8l-5 32c-2 8-8 12-10 20l-5 24c-1 3-7 3-8 0l-5-24c-2-8-8-12-10-20l-5-32c-1-4 1-8 5-8Z"/></symbol>
+  <symbol id="t-canine" viewBox="0 0 100 100"><path d="M50 5c9 4 22 13 22 26l-4 21c-2 8-8 12-10 20l-5 23c-1 3-5 3-6 0l-5-23c-2-8-8-12-10-20l-4-21c0-13 13-22 22-26Z"/></symbol>
+  <symbol id="t-premolar" viewBox="0 0 100 100"><path d="M26 22c0-12 14-14 24-8 10-6 24-4 24 8l-2 28c-2 8-10 12-12 20l-5 24c-1 3-7 3-8 0l-5-24c-2-8-10-12-12-20Z"/></symbol>
+  <symbol id="t-crown" viewBox="0 0 100 100"><path d="M20 30c0-11 14-14 22-8 4 3 12 3 16 0 8-6 22-3 22 8v26c0 6-4 9-10 9H30c-6 0-10-3-10-9Z"/></symbol>
+</svg>
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a class="mark" href="#" aria-label="Paušek Dental — naslovna">
-      <span class="mark-ico" aria-hidden="true"><i></i><i></i></span>
+      <svg class="mark-ico" aria-hidden="true"><use href="#t-molar"/></svg>
       <span><b>Paušek Dental</b><small>Dentalna medicina · od 1994.</small></span>
     </a>
     <nav class="nav" aria-label="Glavna navigacija">
@@ -229,7 +228,6 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="status" id="status"><i></i><span id="status-txt">Radno vrijeme</span></span>
       <h1 class="serif">Đurđica Paušek<br>dr. med. dent.</h1>
       <p class="lead">Ordinacija dentalne medicine. Božidarevićeva ul. 7, Zagreb. Ugovorna ordinacija HZZO-a, od 1994.</p>
       <div class="acts">
@@ -257,7 +255,7 @@
   </div>
   <div class="svc">
     <article class="s rv">
-      <div class="deco" aria-hidden="true"><div class="sh arch c-paper"></div></div>
+      <div class="deco" aria-hidden="true"><svg style="color:var(--paper)"><use href="#t-molar" fill="currentColor"/></svg><i class="fill"></i></div>
       <span class="n">01</span>
       <h3>Restaurativna stomatologija i endodoncija</h3>
       <ul>
@@ -267,7 +265,7 @@
       </ul>
     </article>
     <article class="s rv">
-      <div class="deco" aria-hidden="true"><div class="sh qtr c-paper"></div></div>
+      <div class="deco" aria-hidden="true"><svg style="color:var(--paper)"><use href="#t-incisor" fill="currentColor"/></svg><i class="gum"></i></div>
       <span class="n">02</span>
       <h3>Parodontologija</h3>
       <ul>
@@ -277,7 +275,7 @@
       </ul>
     </article>
     <article class="s rv">
-      <div class="deco" aria-hidden="true"><div class="sh arch-d c-paper"></div></div>
+      <div class="deco" aria-hidden="true"><svg style="color:var(--paper)"><use href="#t-crown" fill="currentColor"/></svg></div>
       <span class="n">03</span>
       <h3>Protetika</h3>
       <ul>
@@ -287,7 +285,7 @@
       </ul>
     </article>
     <article class="s rv">
-      <div class="deco" aria-hidden="true"><div class="sh dot c-coral"></div></div>
+      <div class="deco" aria-hidden="true"><svg style="color:var(--coral)"><use href="#t-premolar" fill="currentColor"/></svg></div>
       <span class="n">04</span>
       <h3>Oralna kirurgija</h3>
       <ul>
@@ -301,7 +299,7 @@
 
 <section class="news">
   <div class="wrap rv">
-    <div class="badge" aria-hidden="true"><div class="sh arch c-butter"></div><b>Novo</b></div>
+    <div class="badge" aria-hidden="true"><svg><use href="#t-molar" fill="currentColor"/></svg><b>Novo</b></div>
     <div>
       <p class="caps">Novost u ordinaciji</p>
       <h2 class="serif">Strojna endodoncija.</h2>
@@ -398,42 +396,34 @@
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // --- mozaik: motiv zubnog luka ---
+  // --- mozaik: zubi (FDI oznake) ---
+  // [simbol, boja zuba, pozadina, FDI broj, gornja čeljust = okrenut]
   var tiles = [
-    ['arch','cobalt','cream'],['dot','butter','cobalt'],['qtr','coral','cream'],['arch-d','mint','ink'],
-    ['qtr','ink','mint'],['arch','blush','cobalt'],['word','cobalt','','Od'],['arch','butter','coral'],
-    ['arch-d','coral','butter'],['word','ink','','1994.'],['pill','mint','cream'],['arch','cobalt','blush']
+    ['incisor','paper','cobalt','11',1],['canine','cobalt','butter','13',1],['premolar','paper','coral','14',1],['molar','ink','mint','16',1],
+    ['molar','mint','ink','46',0],['incisor','cobalt','blush','41',0],['word','cobalt','','Od'],['canine','coral','paper','43',0],
+    ['premolar','butter','cobalt','35',0],['word','ink','','1994.'],['molar','paper','coral','36',0],['incisor','ink','butter','21',1]
   ];
-  var m = document.getElementById('mosaic'), rots = [];
+  var m = document.getElementById('mosaic');
   tiles.forEach(function(t,i){
     var el = document.createElement('div');
-    el.className = 't' + (t[0]==='word' ? ' word' : '');
+    el.className = 't' + (t[0]==='word' ? ' word' : '') + (t[4] ? ' flip' : '');
     el.style.background = 'var(--' + (t[0]==='word' ? t[1] : t[2]) + ')';
     el.style.animationDelay = (0.15 + i*0.06) + 's';
     if (t[0]==='word'){ el.innerHTML = '<span>' + t[3] + '</span>'; }
     else {
-      var s = document.createElement('div');
-      s.className = 'sh ' + t[0] + ' c-' + t[1];
-      el.appendChild(s);
-      rots[i] = 0;
-      el.addEventListener('click', function(){ rots[i] += 90; s.style.transform = 'rotate(' + rots[i] + 'deg)'; });
-      el.addEventListener('mouseenter', function(){ rots[i] += 90; s.style.transform = 'rotate(' + rots[i] + 'deg)'; });
+      el.style.color = 'var(--' + t[1] + ')';
+      el.innerHTML = '<em>' + t[3] + '</em><svg><use href="#t-' + t[0] + '" fill="currentColor"/></svg>';
     }
     m.appendChild(el);
   });
   if (!reduce){
     setInterval(function(){
-      var idx = [];
-      tiles.forEach(function(t,i){ if (t[0]!=='word') idx.push(i); });
-      var i = idx[Math.floor(Math.random()*idx.length)], sh = m.children[i].firstChild;
-      rots[i] += 90; sh.style.transform = 'rotate(' + rots[i] + 'deg)';
-    }, 2200);
+      var c = m.querySelectorAll('.t:not(.word)'), el = c[Math.floor(Math.random()*c.length)];
+      el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); }, 900);
+    }, 1400);
   }
 
   // --- radno vrijeme uživo (Europe/Zagreb) ---
-  var H = {1:[13*60,20*60+30],2:[13*60,20*60+30],3:[7*60,14*60+30],4:[13*60,20*60+30],5:[7*60,14*60+30]};
-  var DN = ['nedjelju','ponedjeljak','utorak','srijedu','četvrtak','petak','subotu'];
-  function fmt(min){ var h=Math.floor(min/60), m=min%60; return (h<10?'0':'')+h+':'+(m<10?'0':'')+m; }
   function zg(){
     var p = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zagreb',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
     var o = {}; p.forEach(function(x){ o[x.type]=x.value; });
@@ -441,15 +431,7 @@
     return {d:d, min:(+o.hour%24)*60 + (+o.minute)};
   }
   function upd(){
-    var n = zg(), st = document.getElementById('status'), tx = document.getElementById('status-txt'), h = H[n.d];
-    if (h && n.min >= h[0] && n.min < h[1]){ st.classList.add('open'); tx.textContent = 'Sada otvoreno · do ' + fmt(h[1]); }
-    else {
-      st.classList.remove('open');
-      if (h && n.min < h[0]){ tx.textContent = 'Zatvoreno · otvaramo danas u ' + fmt(h[0]); }
-      else {
-        for (var k=1;k<=7;k++){ var dd=(n.d+k)%7; if (H[dd]){ tx.textContent = 'Zatvoreno · otvaramo ' + (k===1?'sutra':'u ' + DN[dd]) + ' u ' + fmt(H[dd][0]); break; } }
-      }
-    }
+    var n = zg();
     var row = document.querySelector('#hours [data-d="' + n.d + '"]');
     document.querySelectorAll('#hours .today').forEach(function(r){ r.classList.remove('today'); });
     if (row) row.classList.add('today');
