@@ -206,9 +206,11 @@
     .news .badge b{font-size:17px}
     .news h2{font-size:32px}
     .news .btn{width:100%;justify-content:center}
-    .team{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 6px;scrollbar-width:none}
+    .team{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 6px;scrollbar-width:none}
     .team::-webkit-scrollbar{display:none}
     .p{flex:0 0 72%;scroll-snap-align:start}
+    .team .p.rv{opacity:1;transform:none}
+    .p:hover .ph{border-radius:999px 999px 0 0}
     .p .ph{aspect-ratio:4/5}
     .p h3{font-size:22px;margin-top:16px}
     .about .wrap{gap:36px}
