@@ -59,7 +59,8 @@
   /* ---------- hero ---------- */
   .hero{padding:clamp(36px,6vw,80px) 0 clamp(48px,7vw,96px)}
   .hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
-  .hero h1{font-size:clamp(50px,7.4vw,112px);margin:0 0 26px}
+  .hero h1{font-size:clamp(48px,5.4vw,84px);margin:0 0 26px}
+  .hero h1 span{display:block;white-space:nowrap}
   .hero .lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);max-width:31em}
   .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
   .mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:0;aspect-ratio:4/3.6}
@@ -77,7 +78,7 @@
   .ticker{background:var(--cobalt);color:#fff;overflow:hidden;white-space:nowrap;padding:17px 0;font-weight:600;font-size:15px;letter-spacing:.02em}
   .ticker-in{display:inline-flex;animation:tick 38s linear infinite}
   .ticker span{padding:0 26px;display:inline-flex;align-items:center;gap:26px}
-  .ticker span::after{content:"";width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23F4CD4C' d='M20 20C20 9 34 6 42 12c4 3 12 3 16 0 8-6 22-3 22 8v30c0 8-4 12-6 20l-6 22c-1 4-7 4-8 0l-6-26c-1-4-7-4-8 0l-6 26c-1 4-7 4-8 0l-6-22c-2-8-6-12-6-20Z'/%3E%3C/svg%3E") center/contain no-repeat}
+  .ticker span::after{content:"";width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23F4CD4C' d='M18 22Q18 8 32 9Q40 10 44 14Q50 18 56 14Q60 10 68 9Q82 8 82 22L80 48Q78 58 72 62L68 90Q64 97 59 90L54 66Q50 61 46 66L41 90Q36 97 32 90L28 62Q22 58 20 48Z'/%3E%3C/svg%3E") center/contain no-repeat}
   @keyframes tick{to{transform:translateX(-50%)}}
 
   /* ---------- sekcije ---------- */
@@ -128,9 +129,20 @@
 
   /* o nama */
   .about{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .about .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(36px,6vw,96px);align-items:start}
-  .year{font-family:var(--serif);font-weight:700;font-size:clamp(110px,17vw,250px);line-height:.8;letter-spacing:-.05em;color:var(--cobalt)}
-  .year-cap{margin-top:22px;color:var(--ink-2);max-width:20em}
+  .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);align-items:center}
+  .arch{margin:0;container-type:inline-size;background:var(--cobalt);color:var(--paper);padding:clamp(28px,3.5vw,48px) clamp(18px,2.6vw,36px) clamp(22px,2.6vw,32px)}
+  .smile{display:flex;gap:0}
+  .smile.u{align-items:flex-end}
+  .smile.l{align-items:flex-start;margin-top:.8cqw}
+  .smile .tooth{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1.2cqw;cursor:pointer}
+  .smile.u .tooth{flex-direction:column-reverse}
+  .smile .tooth svg{width:150%;margin:0 -25%;aspect-ratio:1/1;display:block;color:var(--paper);transition:transform .5s var(--ease)}
+  .smile.u .tooth svg{transform:rotate(180deg)}
+  .smile.u .tooth:hover svg,.smile.u .tooth.bump svg{transform:rotate(180deg) translateY(-5%)}
+  .smile.l .tooth:hover svg,.smile.l .tooth.bump svg{transform:translateY(-5%)}
+  .smile .tooth b{font-size:clamp(9px,1.9cqw,11px);font-weight:600;letter-spacing:.02em;color:rgba(255,253,248,.62)}
+  .arch figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:clamp(22px,2.6vw,34px);padding-top:16px;border-top:1px solid rgba(255,253,248,.25);font-family:var(--serif);font-weight:700;font-size:clamp(22px,2vw,28px);letter-spacing:-.015em}
+  .arch figcaption span{font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,253,248,.62)}
   .about h2{font-size:clamp(36px,4.2vw,58px);margin-bottom:26px}
   .about .txt p{color:var(--ink-2);margin-bottom:16px;max-width:36em}
   .hzzo{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;border-top:2px solid var(--ink)}
@@ -159,38 +171,77 @@
   .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
   .rv.in{opacity:1;transform:none}
 
+  .menu-btn,.mnav{display:none}
   /* mobilna traka za naručivanje */
   .mbar{display:none}
 
   @media (max-width:960px){
-    .nav{display:none}
-    .hdr .btn{display:none}
+    .nav,.hdr .btn{display:none}
+    .menu-btn{display:grid;place-content:center;gap:6px;margin-left:auto;width:44px;height:44px;background:none;border:0;padding:0;cursor:pointer}
+    .menu-btn span{display:block;width:22px;height:2px;background:var(--ink);transition:transform .3s var(--ease)}
+    .hdr.open .menu-btn span:first-child{transform:translateY(4px) rotate(45deg)}
+    .hdr.open .menu-btn span:last-child{transform:translateY(-4px) rotate(-45deg)}
+    .mnav{display:grid;max-height:0;overflow:hidden;transition:max-height .4s var(--ease);background:var(--cream)}
+    .hdr.open .mnav{max-height:360px;border-top:1px solid var(--line)}
+    .mnav a{padding:16px var(--pad);font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:-.01em;border-bottom:1px solid var(--line)}
     .hero .wrap{grid-template-columns:1fr}
-    .mosaic{order:-1;aspect-ratio:4/2;grid-template-rows:repeat(2,1fr)}
-    .mosaic .t:nth-child(n+9){display:none}
-    .sec-h{grid-template-columns:1fr}
+    .mosaic{order:-1;aspect-ratio:2/1}
+    .mosaic .t.m-hide{display:none}
+    .sec-h{grid-template-columns:1fr;gap:14px}
     .sec-h p{justify-self:start}
     .svc{grid-template-columns:1fr}
     .s{min-height:0}
-    .news .wrap{grid-template-columns:1fr}
-    .team{grid-template-columns:1fr 1fr}
+    .news .wrap{grid-template-columns:auto 1fr}
+    .news .btn{grid-column:1/-1;justify-self:start}
+    .team{grid-template-columns:repeat(3,1fr)}
     .about .wrap,.contact .wrap{grid-template-columns:1fr}
   }
   @media (max-width:600px){
     body{font-size:16px}
-    .hdr .wrap{height:64px}
-    .hero{padding-top:20px}
-    .hero h1{font-size:clamp(46px,13.5vw,64px);margin:0 0 20px}
-    .hero .acts .btn{flex:1;justify-content:center}
-    .team{grid-template-columns:1fr}
-    .p .ph{aspect-ratio:1/1}
+    .hdr .wrap{height:62px}
+    .mark b{font-size:17px}
+    .mark small{font-size:9.5px;letter-spacing:.16em}
+    .hero{padding:0 0 44px}
+    .hero .wrap{padding:0;gap:26px}
+    .hero .wrap>div:not(.mosaic){padding:0 var(--pad)}
+    .mosaic .t em{left:7px;top:5px;font-size:10px}
+    .hero h1{font-size:clamp(38px,11vw,52px);line-height:1;margin:0 0 16px}
+    .hero .acts{display:none}
+    .ticker{padding:13px 0;font-size:14px}
+    .sec{padding:64px 0}
+    .sec-h{margin-bottom:28px}
+    .sec-h h2{font-size:44px}
+    .sec-h p{font-size:15.5px}
+    .s{padding:28px var(--pad) 22px}
+    .s h3{font-size:30px;max-width:none;padding-right:96px;margin:12px 0 20px}
+    .s .deco{width:112px;height:112px;right:var(--pad);top:22px}
+    .s li{font-size:15.5px;padding:10px 0}
+    .news .wrap{gap:18px 20px;padding-top:48px;padding-bottom:48px}
+    .news .badge{width:76px}
+    .news .badge b{font-size:17px}
+    .news h2{font-size:32px}
+    .news .btn{width:100%;justify-content:center}
+    .team{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 6px;scrollbar-width:none}
+    .team::-webkit-scrollbar{display:none}
+    .p{flex:0 0 72%;scroll-snap-align:start}
+    .p .ph{aspect-ratio:4/5}
+    .p h3{font-size:22px;margin-top:16px}
+    .about .wrap{gap:36px}
+    .about h2{font-size:38px;margin-bottom:18px}
     .hzzo{grid-template-columns:1fr}
+    .hzzo div{padding-right:0}
     .hzzo div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
-    .mbar{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(244,239,228,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-    .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:4px;font-weight:600;font-size:16px}
-    .mbar .call{box-shadow:inset 0 0 0 1.5px var(--ink)}
-    .mbar .book{background:var(--cobalt);color:#fff}
-    footer{padding-bottom:80px}
+    .contact .wrap{gap:36px;padding-top:64px;padding-bottom:64px}
+    .contact h2{font-size:52px}
+    .contact .big{font-size:36px;margin-top:18px}
+    .info dl{grid-template-columns:1fr;gap:2px;font-size:16px}
+    .info dd{margin-bottom:12px}
+    .mbar{display:grid;grid-template-columns:1.7fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(244,239,228,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+    .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:4px;font-weight:600;font-size:15.5px}
+    .mbar .call{background:var(--cobalt);color:#fff}
+    .mbar .book{box-shadow:inset 0 0 0 1.5px var(--ink)}
+    footer .wrap{flex-direction:column;gap:4px}
+    footer{padding-bottom:76px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -202,16 +253,16 @@
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="t-molar" viewBox="0 0 100 100"><path d="M20 20C20 9 34 6 42 12c4 3 12 3 16 0 8-6 22-3 22 8v30c0 8-4 12-6 20l-6 22c-1 4-7 4-8 0l-6-26c-1-4-7-4-8 0l-6 26c-1 4-7 4-8 0l-6-22c-2-8-6-12-6-20Z"/></symbol>
-  <symbol id="t-incisor" viewBox="0 0 100 100"><path d="M31 10h38c4 0 6 4 5 8l-5 32c-2 8-8 12-10 20l-5 24c-1 3-7 3-8 0l-5-24c-2-8-8-12-10-20l-5-32c-1-4 1-8 5-8Z"/></symbol>
-  <symbol id="t-canine" viewBox="0 0 100 100"><path d="M50 5c9 4 22 13 22 26l-4 21c-2 8-8 12-10 20l-5 23c-1 3-5 3-6 0l-5-23c-2-8-8-12-10-20l-4-21c0-13 13-22 22-26Z"/></symbol>
-  <symbol id="t-premolar" viewBox="0 0 100 100"><path d="M26 22c0-12 14-14 24-8 10-6 24-4 24 8l-2 28c-2 8-10 12-12 20l-5 24c-1 3-7 3-8 0l-5-24c-2-8-10-12-12-20Z"/></symbol>
-  <symbol id="t-crown" viewBox="0 0 100 100"><path d="M20 30c0-11 14-14 22-8 4 3 12 3 16 0 8-6 22-3 22 8v26c0 6-4 9-10 9H30c-6 0-10-3-10-9Z"/></symbol>
+  <symbol id="t-molar" viewBox="0 0 100 100"><path d="M18 22Q18 8 32 9Q40 10 44 14Q50 18 56 14Q60 10 68 9Q82 8 82 22L80 48Q78 58 72 62L68 90Q64 97 59 90L54 66Q50 61 46 66L41 90Q36 97 32 90L28 62Q22 58 20 48Z"/></symbol>
+  <symbol id="t-incisor" viewBox="0 0 100 100"><path d="M30 8Q50 4 70 8Q75 9 74 16L69 44Q67 52 62 56L56 92Q50 99 44 92L38 56Q33 52 31 44L26 16Q25 9 30 8Z"/></symbol>
+  <symbol id="t-canine" viewBox="0 0 100 100"><path d="M50 4Q60 8 70 20Q74 26 72 32L67 50Q65 56 61 60L55 94Q50 100 45 94L39 60Q35 56 33 50L28 32Q26 26 30 20Q40 8 50 4Z"/></symbol>
+  <symbol id="t-premolar" viewBox="0 0 100 100"><path d="M28 18Q30 6 42 9Q50 12 58 9Q70 6 72 18L70 44Q68 52 62 57L56 92Q50 99 44 92L38 57Q32 52 30 44Z"/></symbol>
+  <symbol id="t-crown" viewBox="0 0 100 100"><path d="M18 30Q18 16 32 17Q40 18 44 22Q50 26 56 22Q60 18 68 17Q82 16 82 30L80 58Q79 66 70 66H30Q21 66 20 58Z"/></symbol>
 </svg>
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a class="mark" href="#" aria-label="Paušek Dental — naslovna">
-      <svg class="mark-ico" aria-hidden="true"><use href="#t-molar"/></svg>
+      <svg class="mark-ico" viewBox="0 0 100 100" aria-hidden="true"><use href="#t-molar"/></svg>
       <span><b>Paušek Dental</b><small>Dentalna medicina · od 1994.</small></span>
     </a>
     <nav class="nav" aria-label="Glavna navigacija">
@@ -221,14 +272,18 @@
       <a href="#kontakt">Kontakt</a>
     </nav>
     <a class="btn" href="tel:+38512332377">01/2332-377</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mnav" aria-label="Izbornik"><span></span><span></span></button>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Izbornik">
+    <a href="#usluge">Usluge</a><a href="#tim">Naš tim</a><a href="#o-nama">O ordinaciji</a><a href="#kontakt">Kontakt</a>
+  </nav>
 </header>
 
 <main>
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1 class="serif">Đurđica Paušek<br>dr. med. dent.</h1>
+      <h1 class="serif"><span>Đurđica Paušek</span> <span>dr. med. dent.</span></h1>
       <p class="lead">Ordinacija dentalne medicine. Božidarevićeva ul. 7, Zagreb. Ugovorna ordinacija HZZO-a, od 1994.</p>
       <div class="acts">
         <a class="btn" href="tel:+38512332377">01/2332-377</a>
@@ -255,7 +310,7 @@
   </div>
   <div class="svc">
     <article class="s rv">
-      <div class="deco" aria-hidden="true"><svg style="color:var(--paper)"><use href="#t-molar" fill="currentColor"/></svg><i class="fill"></i></div>
+      <div class="deco" aria-hidden="true"><svg viewBox="0 0 100 100" style="color:var(--paper)"><use href="#t-molar" fill="currentColor"/></svg><i class="fill"></i></div>
       <span class="n">01</span>
       <h3>Restaurativna stomatologija i endodoncija</h3>
       <ul>
@@ -265,7 +320,7 @@
       </ul>
     </article>
     <article class="s rv">
-      <div class="deco" aria-hidden="true"><svg style="color:var(--paper)"><use href="#t-incisor" fill="currentColor"/></svg><i class="gum"></i></div>
+      <div class="deco" aria-hidden="true"><svg viewBox="0 0 100 100" style="color:var(--paper)"><use href="#t-incisor" fill="currentColor"/></svg><i class="gum"></i></div>
       <span class="n">02</span>
       <h3>Parodontologija</h3>
       <ul>
@@ -275,7 +330,7 @@
       </ul>
     </article>
     <article class="s rv">
-      <div class="deco" aria-hidden="true"><svg style="color:var(--paper)"><use href="#t-crown" fill="currentColor"/></svg></div>
+      <div class="deco" aria-hidden="true"><svg viewBox="0 0 100 100" style="color:var(--paper)"><use href="#t-crown" fill="currentColor"/></svg></div>
       <span class="n">03</span>
       <h3>Protetika</h3>
       <ul>
@@ -285,7 +340,7 @@
       </ul>
     </article>
     <article class="s rv">
-      <div class="deco" aria-hidden="true"><svg style="color:var(--coral)"><use href="#t-premolar" fill="currentColor"/></svg></div>
+      <div class="deco" aria-hidden="true"><svg viewBox="0 0 100 100" style="color:var(--coral)"><use href="#t-premolar" fill="currentColor"/></svg></div>
       <span class="n">04</span>
       <h3>Oralna kirurgija</h3>
       <ul>
@@ -299,7 +354,7 @@
 
 <section class="news">
   <div class="wrap rv">
-    <div class="badge" aria-hidden="true"><svg><use href="#t-molar" fill="currentColor"/></svg><b>Novo</b></div>
+    <div class="badge" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#t-molar" fill="currentColor"/></svg><b>Novo</b></div>
     <div>
       <p class="caps">Novost u ordinaciji</p>
       <h2 class="serif">Strojna endodoncija.</h2>
@@ -325,10 +380,11 @@
 
 <section class="sec about" id="o-nama">
   <div class="wrap">
-    <div class="rv">
-      <div class="year">1994</div>
-      <p class="year-cap">Godina otvaranja ordinacije.</p>
-    </div>
+    <figure class="arch rv" aria-label="Gornji zubni luk, oznake zubi po FDI sustavu">
+      <div class="smile u" id="smile-u"></div>
+      <div class="smile l" id="smile-l"></div>
+      <figcaption>Ordinacija od 1994.<span>Zubi po FDI oznakama</span></figcaption>
+    </figure>
     <div class="txt rv">
       <h2 class="serif">O ordinaciji</h2>
       <p>Ordinacija dentalne medicine Đurđica Paušek dr. med. dent. uspješno posluje od 1994. godine. Naš dentalni tim kontinuirano se usavršava i prati nove trendove, materijale i tehnologiju.</p>
@@ -372,8 +428,8 @@
 </footer>
 
 <nav class="mbar" aria-label="Brzi kontakt">
-  <a class="call" href="tel:+38512332377">Nazovite</a>
-  <a class="book" href="mailto:info@pausekdental.hr?subject=Naru%C4%8Divanje">Naruči e-mailom</a>
+  <a class="call" href="tel:+38512332377">Nazovite 01/2332-377</a>
+  <a class="book" href="mailto:info@pausekdental.hr?subject=Naru%C4%8Divanje">E-mail</a>
 </nav>
 
 <div class="dswitch" aria-label="Prebaci dizajn">
@@ -406,13 +462,13 @@
   var m = document.getElementById('mosaic');
   tiles.forEach(function(t,i){
     var el = document.createElement('div');
-    el.className = 't' + (t[0]==='word' ? ' word' : '') + (t[4] ? ' flip' : '');
+    el.className = 't' + (t[0]==='word' ? ' word m-hide' : '') + (t[4] ? ' flip' : '') + (i>=10 ? ' m-hide' : '');
     el.style.background = 'var(--' + (t[0]==='word' ? t[1] : t[2]) + ')';
     el.style.animationDelay = (0.15 + i*0.06) + 's';
     if (t[0]==='word'){ el.innerHTML = '<span>' + t[3] + '</span>'; }
     else {
       el.style.color = 'var(--' + t[1] + ')';
-      el.innerHTML = '<em>' + t[3] + '</em><svg><use href="#t-' + t[0] + '" fill="currentColor"/></svg>';
+      el.innerHTML = '<em>' + t[3] + '</em><svg viewBox="0 0 100 100"><use href="#t-' + t[0] + '" fill="currentColor"/></svg>';
     }
     m.appendChild(el);
   });
@@ -421,6 +477,24 @@
       var c = m.querySelectorAll('.t:not(.word)'), el = c[Math.floor(Math.random()*c.length)];
       el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); }, 900);
     }, 1400);
+  }
+
+  // --- zubi: gornji (16–26) i donji (46–36) red, FDI ---
+  var U = [['molar',16],['premolar',15],['premolar',14],['canine',13],['incisor',12],['incisor',11],['incisor',21],['incisor',22],['canine',23],['premolar',24],['premolar',25],['molar',26]];
+  var L = [['molar',46],['premolar',45],['premolar',44],['canine',43],['incisor',42],['incisor',41],['incisor',31],['incisor',32],['canine',33],['premolar',34],['premolar',35],['molar',36]];
+  var all = [];
+  [['smile-u',U],['smile-l',L]].forEach(function(r){
+    var box = document.getElementById(r[0]);
+    r[1].forEach(function(t){
+      var d = document.createElement('div');
+      d.className = 'tooth';
+      d.innerHTML = '<svg viewBox="0 0 100 100"><use href="#t-' + t[0] + '" fill="currentColor"/></svg><b>' + t[1] + '</b>';
+      box.appendChild(d); all.push(d);
+    });
+  });
+  if (!reduce){
+    var k = 0;
+    setInterval(function(){ var el = all[k++ % all.length]; el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); }, 450); }, 220);
   }
 
   // --- radno vrijeme uživo (Europe/Zagreb) ---
@@ -445,6 +519,11 @@
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
     document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
   } else { document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); }); }
+
+  var mb = document.getElementById('menu-btn'), mn = document.getElementById('mnav');
+  function setMenu(o){ hdr.classList.toggle('open', o); mb.setAttribute('aria-expanded', String(o)); }
+  mb.addEventListener('click', function(){ setMenu(!hdr.classList.contains('open')); });
+  mn.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
 
   document.getElementById('god').textContent = new Date().getFullYear();
 })();
