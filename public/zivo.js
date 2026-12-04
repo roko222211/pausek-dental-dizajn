@@ -72,7 +72,7 @@
 
   var mb = document.getElementById('menu-btn'), mn = document.getElementById('mnav');
   function setMenu(o){
-    hdr.classList.toggle('open', o); document.body.classList.toggle('menu-open', o);
+    hdr.classList.toggle('open', o); document.documentElement.classList.toggle('menu-open', o);
     mb.setAttribute('aria-expanded', String(o)); mb.setAttribute('aria-label', o ? 'Zatvori izbornik' : 'Otvori izbornik');
   }
   addEventListener('keydown', function(e){ if (e.key === 'Escape' && hdr.classList.contains('open')){ setMenu(false); mb.focus(); } });

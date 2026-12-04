@@ -174,8 +174,8 @@
     .mnav-foot{margin-top:auto;padding:28px var(--pad) 0;display:grid;gap:12px;font-size:15px;color:var(--ink-2)}
     .hdr .mnav-foot .btn{display:flex;justify-content:center;height:52px}
     .mnav-foot a:not(.btn){font-weight:600;color:var(--ink)}
-    body.menu-open{overflow:hidden}
-    body.menu-open .mbar,body.menu-open .dswitch{display:none}
+    html.menu-open{overflow:hidden}
+    html.menu-open .mbar,html.menu-open .dswitch{display:none}
     .hero .wrap{grid-template-columns:1fr}
     .mosaic{order:-1;aspect-ratio:2/1}
     .mosaic .t.m-hide{display:none}
